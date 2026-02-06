@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Surprise</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Patrick+Hand&family=Quicksand:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Patrick Hand', cursive;
+            background: linear-gradient(135deg, #e6f2ff 0%, #d6eaff 100%);
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        .bg-pattern {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.05;
+            background-size: 200% 200%;
+            animation: bgMove 20s ease-in-out infinite;
+            z-index: 1;
+        }
+
+        @keyframes bgMove {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .container {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            padding: 20px;
+            max-width: 900px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .message-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 30px;
+            padding: 50px;
+            margin: 30px 0;
+            box-shadow: 0 30px 60px rgba(116, 185, 255, 0.15);
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .message-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(116, 185, 255, 0.1) 0%, transparent 70%);
+            animation: rotate 30s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .birthday-title, .final-title {
+            font-family: 'Dancing Script', cursive;
+            color: #74b9ff;
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 1;
+            animation: heartbeat 2s ease-in-out infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            25% { transform: scale(1.05); }
+            45% { transform: scale(0.95); }
+            65% { transform: scale(1.02); }
+        }
+
+        .love-message, .final-text {
+            font-family: 'Patrick Hand', cursive;
+            font-size: 22px;
+            line-height: 1.8;
+            color: #555;
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .highlight {
+            color: #74b9ff;
+            font-weight: 600;
+            font-size: 24px;
+            display: inline-block;
+            padding: 2px 5px;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+
+        .highlight:hover {
+            transform: scale(1.05);
+        }
+
+        .gift-section {
+            text-align: center;
+            padding: 60px 20px;
+            animation: fadeInUp 1s ease-out;
+            transition: opacity 1s ease-out;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .gift-section.fading {
+            opacity: 0;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .gift-box {
+            display: inline-block;
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.3s ease, filter 0.3s ease;
+        }
+
+        .gift-box:hover {
+            transform: scale(1.05);
+            filter: brightness(1.1);
+        }
+
+        .gift-box:active {
+            transform: scale(0.98);
+        }
+
+        .gift-image {
+            width: 300px;
+            height: 300px;
+            object-fit: contain;
+            animation: pulse 2s infinite, floatGift 3s ease-in-out infinite;
+            transition: opacity 1s ease-out;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @keyframes floatGift {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .gift-image.fading {
+            opacity: 0;
+            transform: scale(0.8) rotate(10deg);
+        }
+
+        .open-text {
+            margin-top: 40px;
+            font-family: 'Patrick Hand', cursive;
+            font-size: 42px;
+            color: #0984e3;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            animation: bounce 2s infinite;
+            opacity: 0;
+            animation: fadeInBounce 1s ease-out 0.5s forwards;
+            font-weight: bold;
+        }
+
+        @keyframes fadeInBounce {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .message-section {
+            display: none;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1s ease-out;
+            min-height: 100vh;
+            padding: 60px 0;
+        }
+
+        .message-section.show {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 20;
+            animation: bounce 2s infinite;
+            cursor: pointer;
+            color: #74b9ff;
+            font-size: 24px;
+            display: none;
+        }
+
+        .message-section.show .scroll-indicator {
+            display: block;
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .music-player {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+
+        .music-toggle {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(255, 255, 255, 0.9);
+            color: #74b9ff;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(116, 185, 255, 0.3);
+        }
+
+        .music-toggle:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(116, 185, 255, 0.4);
+        }
+
+        .music-toggle.playing {
+            animation: musicPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes musicPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .particle {
+            position: absolute;
+            background: #74b9ff;
+            border-radius: 50%;
+            opacity: 0.5;
+            animation: floatUp 15s infinite linear;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.5;
+            }
+            90% {
+                opacity: 0.5;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #74b9ff, #a0c4ff);
+            z-index: 100;
+            transition: width 0.3s ease;
+        }
+
+        .floating-hearts {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 100;
+        }
+
+        .heart {
+            position: absolute;
+            color: rgba(255, 105, 180, 0.7);
+            animation: floatHeart 4s ease-in-out infinite;
+        }
+
+        @keyframes floatHeart {
+            0% {
+                transform: translateY(0) scale(1);
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateY(-100px) scale(0.3);
+                opacity: 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .gift-image {
+                width: 250px;
+                height: 250px;
+            }
+            
+            .open-text {
+                font-size: 36px;
+            }
+            
+            .love-message {
+                font-size: 20px;
+            }
+            
+            .highlight {
+                font-size: 22px;
+            }
+            
+            .music-toggle {
+                width: 45px;
+                height: 45px;
+                font-size: 18px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .gift-image {
+                width: 200px;
+                height: 200px;
+            }
+            
+            .open-text {
+                font-size: 32px;
+            }
+            
+            .love-message {
+                font-size: 18px;
+            }
+            
+            .highlight {
+                font-size: 20px;
+            }
+            
+            .message-card {
+                padding: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-pattern"></div>
+    
+    <div class="progress-bar" id="progressBar"></div>
+    
+    <div class="particles" id="particles"></div>
+    
+    <div class="music-player">
+        <button class="music-toggle" id="musicToggle" onclick="toggleMusic()">
+            <i class="fas fa-music" id="musicIcon"></i>
+        </button>
+    </div>
+    
+    <div class="floating-hearts" id="floatingHearts"></div>
+    
+    <audio id="bgMusic" loop>
+        <source src="man.aac.mp3" type="audio/mpeg">
+    </audio>
+    
+    <div class="container">
+        <div class="gift-section" id="giftSection">
+            <div class="gift-box" onclick="openGift()">
+                <img src="kdo.gif" alt="Special Gift" class="gift-image" id="giftImage">
+            </div>
+            <p class="open-text">KLIK KADO!</p>
+        </div>
+        
+        <div class="message-section" id="messageSection">
+            <div class="scroll-indicator" onclick="scrollToContent()">
+                <i class="fas fa-chevron-down"></i>
+            </div>
+            
+            <div class="message-card fade-in">
+                <h1 class="birthday-title fade-in">Selamat Ulang Tahun Ade</h1>
+                <p class="love-message fade-in">
+                    Di usia ade yg ke-18 tahun ini, hadir seorang yg mungkin belum bisa memberi adee apa-apa selain waktu dan niatnya. Tpi dengan tulusnya ade menyambut hangat kehadiran orang tersebut. Sampe tanpa sadar, orang tersebut perlahan mulai bergantung sama ade.
+                    <br><br>
+                    <span class="highlight">Wishing you a day that is as special as you are.</span>
+                    <br><br>
+                    Happy birthday, adee  
+                    <br><br>
+                    Mas pinta ade selalu diberi kesehatan, umur panjang, rezeki yang melimpah, dan di mudahkan setiap jalan yang ade ambil. Apapun yang sedang ade cita-citakan semoga dapat terkabul suatu saat nanti, apapun itu selagi itu baik buat adee mas bakal selalu support. <span class="highlight">Tenang aja kalau suatu hari ade merasa capee, ada mas di sini yang slalu siap denger dan nanggepin semua keluh kesah ade, mungkin nda selalu sempurna, tapi akan selalu berusaha ada dan menemani disisi adee.</span>
+                    <br><br>
+                    Apalagi hari ini ade lagi nda enak badan yaa. Huhuu adee sayangnya mas lagi sakitt, cepet sembuh ya sayang, istirahat yang cukup, banyakin minum air anget, jangan smpe perut kosong, jangan kebanyakan pikiran, pokoknya ade harus jaga kesehatann ya.
+                </p>
+            </div>
+            
+            <div class="message-card fade-in" style="margin-top: 50px;">
+                <p class="love-message fade-in">
+                    Mas nda pinter yapping de. Tapi yg harus ade tau, <span class="highlight">mas mau jadiin ade yang terakhir dalam hubungan ini.</span> 
+                    <br>Mau tauu nda ade, baru kali ini mas sesayang itu sama orang yang belum pernah mas sentuh yg cuma bisa sayang-sayangan lewat room chat, aneeh emang. Tpi nyata wkwk.
+                    <br><br>
+                    Kita usahain sama-sama ya, apapun tantangannya kita terjang sama-sama, saling percaya, saling ngertiin, saling jaga, saling menguatkan dan saling support. <span class="highlight">Meski nanti ada pertikaian di antara kita, tetep pulang kerangkulan mas ya, berlaku di mas jugaa.</span>
+                    <br><br>
+                    <span class="highlight">I love you adee, sayang ade banyak banyakkk.</span>
+                    <br>Muach muach muachhh 
+                    <br><br><b>bacanya pake nada yaa.</b>
+                </p>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        let isPlaying = false;
+        const bgMusic = document.getElementById('bgMusic');
+        const musicToggle = document.getElementById('musicToggle');
+        const musicIcon = document.getElementById('musicIcon');
+        const progressBar = document.getElementById('progressBar');
+        const floatingHearts = document.getElementById('floatingHearts');
+        
+        function initMusic() {
+            bgMusic.volume = 0.3;
+            
+            const playMusic = () => {
+                const playPromise = bgMusic.play();
+                
+                if (playPromise !== undefined) {
+                    playPromise.then(() => {
+                        isPlaying = true;
+                        musicToggle.classList.add('playing');
+                        musicIcon.className = 'fas fa-pause';
+                    }).catch(error => {
+                        isPlaying = false;
+                        musicIcon.className = 'fas fa-music';
+                        document.addEventListener('click', enableAudio, { once: true });
+                        document.addEventListener('keydown', enableAudio, { once: true });
+                    });
+                }
+            };
+            
+            setTimeout(playMusic, 500);
+        }
+        
+        function enableAudio() {
+            if (!isPlaying) {
+                bgMusic.play().then(() => {
+                    isPlaying = true;
+                    musicToggle.classList.add('playing');
+                    musicIcon.className = 'fas fa-pause';
+                }).catch(error => {
+                });
+            }
+        }
+        
+        function toggleMusic() {
+            if (isPlaying) {
+                bgMusic.pause();
+                musicIcon.className = 'fas fa-music';
+                musicToggle.classList.remove('playing');
+            } else {
+                bgMusic.play().then(() => {
+                    musicIcon.className = 'fas fa-pause';
+                    musicToggle.classList.add('playing');
+                }).catch(error => {
+                    bgMusic.load();
+                    bgMusic.play().then(() => {
+                        musicIcon.className = 'fas fa-pause';
+                        musicToggle.classList.add('playing');
+                        isPlaying = true;
+                    }).catch(e => {
+                    });
+                });
+            }
+            isPlaying = !isPlaying;
+        }
+        
+        function openGift() {
+            const giftSection = document.getElementById('giftSection');
+            const giftImage = document.getElementById('giftImage');
+            const messageSection = document.getElementById('messageSection');
+            
+            giftImage.style.pointerEvents = 'none';
+            
+            giftImage.classList.add('fading');
+            giftSection.classList.add('fading');
+            
+            createExplosion();
+            
+            setTimeout(() => {
+                giftSection.style.display = 'none';
+                messageSection.classList.add('show');
+                
+                initScrollAnimations();
+                
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            }, 1000);
+        }
+        
+        function createExplosion() {
+            const colors = ['#74b9ff', '#a0c4ff', '#c9e0ff', '#d6eaff'];
+            const explosionCount = 30;
+            
+            for (let i = 0; i < explosionCount; i++) {
+                const particle = document.createElement('div');
+                particle.style.cssText = `
+                    position: fixed;
+                    left: 50%;
+                    top: 50%;
+                    width: 10px;
+                    height: 10px;
+                    background: ${colors[Math.floor(Math.random() * colors.length)]};
+                    border-radius: 50%;
+                    pointer-events: none;
+                    z-index: 1000;
+                `;
+                
+                const angle = (Math.PI * 2 * i) / explosionCount;
+                const velocity = 100 + Math.random() * 200;
+                const tx = Math.cos(angle) * velocity;
+                const ty = Math.sin(angle) * velocity;
+                
+                particle.animate([
+                    { transform: 'translate(-50%, -50%) scale(1)', opacity: 1 },
+                    { transform: `translate(calc(-50% + ${tx}px), calc(-50% + ${ty}px)) scale(0)`, opacity: 0 }
+                ], {
+                    duration: 1500,
+                    easing: 'cubic-bezier(0.25, 0.46, 0.45, 0.94)'
+                });
+                
+                document.body.appendChild(particle);
+                
+                setTimeout(() => particle.remove(), 1500);
+            }
+        }
+        
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 20;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                
+                const size = Math.random() * 5 + 2;
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                particle.style.left = `${Math.random() * 100}%`;
+                particle.style.animationDelay = `${Math.random() * 15}s`;
+                particle.style.animationDuration = `${Math.random() * 10 + 15}s`;
+                
+                particlesContainer.appendChild(particle);
+            }
+        }
+        
+        function createFloatingHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '<i class="fas fa-heart"></i>';
+            heart.style.left = `${Math.random() * 50}px`;
+            heart.style.animationDelay = `${Math.random() * 2}s`;
+            
+            floatingHearts.appendChild(heart);
+            
+            setTimeout(() => {
+                heart.remove();
+            }, 4000);
+        }
+        
+        function initScrollAnimations() {
+            const fadeElements = document.querySelectorAll('.fade-in');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        
+                        if (entry.target.classList.contains('birthday-title')) {
+                            for (let i = 0; i < 5; i++) {
+                                setTimeout(() => createFloatingHeart(), i * 300);
+                            }
+                        }
+                    }
+                });
+            }, {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            });
+            
+            fadeElements.forEach(element => {
+                observer.observe(element);
+            });
+        }
+        
+        function scrollToContent() {
+            const firstMessageCard = document.querySelector('.message-card');
+            if (firstMessageCard) {
+                firstMessageCard.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+        
+        function updateProgressBar() {
+            const scrollTop = window.scrollY;
+            const docHeight = document.body.scrollHeight - window.innerHeight;
+            const scrollPercent = (scrollTop / docHeight) * 100;
+            progressBar.style.width = `${scrollPercent}%`;
+        }
+        
+        window.addEventListener('load', () => {
+            createParticles();
+            initMusic();
+            
+            setInterval(createFloatingHeart, 3000);
+        });
+
+        window.addEventListener('scroll', updateProgressBar);
+
+        document.addEventListener('keydown', function(e) {
+            if (e.code === 'Space' && e.target.tagName !== 'INPUT' && e.target.tagName !== 'TEXTAREA') {
+                e.preventDefault();
+                toggleMusic();
+            }
+        });
+    </script>
+</body>
+</html>
